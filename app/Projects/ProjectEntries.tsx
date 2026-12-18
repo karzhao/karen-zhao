@@ -37,7 +37,7 @@ export const PROJECTS = [
         description:
             "2nd in Best Beginner Hacks at HopperHacks\nA 2D platformer that teaches players about nutrition through exploring levels and encountering variety of foods, learning about their calories and nutrients as they go. At the end, they receive a nutrition summary based on what they ate.",
         repo: "https://github.com/karzhao/HackNSnacks",
-        link: "https://devpost.com/software/hack-n-snack",
+        link: "https://hacknsnacks.karenzhao.dev/",
         tools: "C#, Unity Game Engine",
     },
     {
