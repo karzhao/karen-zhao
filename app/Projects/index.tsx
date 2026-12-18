@@ -2,11 +2,11 @@
 import ProjectEntries, { PROJECTS } from "./ProjectEntries";
 const Projects = () => {
     return (
-        <div id="projects">
+        <div id="projects" className="max-[768px]:overflow-x-clip">
             <h1 className="font-bold text-gray-300 text-4xl flex justify-center my-10">
                 Projects
             </h1>
-            <div className="project-list flex flex-col items-center">
+            <div className="flex flex-col items-center max-[768px]:px-4">
                 {PROJECTS.map((project) => (
                     <ProjectEntries key={project.title} {...project} />
                 ))}

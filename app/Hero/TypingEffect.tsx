@@ -46,7 +46,7 @@ const TypingEffect: React.FC<TypingEffectProps> = ({
   }, [text, isDeleting, words, wordIndex, typingSpeed, deletingSpeed, delaySpeed]);
 
   return (
-    <h1>
+    <h1 className="max-[768px]:w-full max-[768px]:text-[min(1.875rem,7.5vw)] max-[768px]:[overflow-wrap:anywhere]">
       {text}
       <span className="cursor">|</span>
     </h1>

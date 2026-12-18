@@ -105,26 +105,26 @@ const ProjectEntries = ({
     tools,
 }: ProjectElement) => {
     return (
-        <div className="project-card w-full max-w-4xl h-96 mb-8 bg-emerald-700/30 rounded-lg border border-gray-300">
-            <div className="project-layout grid grid-cols-2 h-full">
+        <div className="w-full max-w-4xl h-96 mb-8 bg-emerald-700/30 rounded-lg border border-gray-300 max-[768px]:h-auto max-[768px]:mb-4">
+            <div className="grid grid-cols-2 h-full max-[768px]:grid-cols-1 max-[768px]:h-auto">
                 {/* Left Side: IMAGE carousel :)*/}
-                <div className="project-preview relative w-full h-full">
+                <div className="relative w-full h-full max-[768px]:h-auto">
                     <Swiper
                         modules={[Navigation, Pagination]}
                         navigation // enables arrows
                         pagination={{ clickable: true }} // dots
                         loop // circular array !
                         grabCursor // swiping
-                        className="h-full"
+                        className="h-full max-[768px]:h-auto max-[768px]:[&_.swiper-wrapper]:h-auto"
                     >
                         {thumbnail?.map((imgSrc, index) => (
-                            <SwiperSlide key={index}>
+                            <SwiperSlide key={index} className="max-[768px]:!h-auto">
                                 <Image
                                     src={imgSrc || "/thumbnails/default-thumbnail.png"}
                                     alt={title}
                                     width={imgWidth || 600}
                                     height={imgHeight || 400}
-                                    className="absolute inset-0 w-full h-full object-contain p-4"
+                                    className="absolute inset-0 w-full h-full object-contain p-4 max-[768px]:static max-[768px]:h-auto max-[768px]:max-h-[50svh]"
                                 />
                             </SwiperSlide>
                         ))}
@@ -132,9 +132,9 @@ const ProjectEntries = ({
                 </div>
 
                 {/*Right Side: CONTENT */}
-                <div className="project-info p-3 flex flex-col mr-5 justify-between h-full">
+                <div className="flex flex-col justify-between p-3 mr-5 h-full max-[768px]:p-4 max-[768px]:pt-0 max-[768px]:mr-0 max-[768px]:h-auto max-[768px]:text-center">
                     {/* Title*/}{/* Date and Git*/}
-                    <div className="flex flex-col items-center justify-center mb-4">
+                    <div className="flex flex-col items-center justify-center mb-4 max-[768px]:mb-0">
                         <h2 className="text-xl font-bold text-gray-300 mb-1">{title}</h2>
                         <div className="flex items-center gap-3">
                             <span className="text-gray-300 text-sm">{date}</span>
@@ -168,14 +168,14 @@ const ProjectEntries = ({
                     </div>
                     {/* Tech stack*/}
                     {tools && (
-                        <div className="flex flex-col items-center mb-3 gap-y-1">
+                        <div className="flex flex-col items-center mb-3 gap-y-1 max-[768px]:mb-0">
                             {/* Divider */}
                             <div className="divider before:bg-teal-900 after:bg-teal-900 text-gray-300 w-full">
                                 Tech Stack
                             </div>
 
                             {/* Icon row */}
-                            <div className="project-icons flex gap-x-4 -mt-2">
+                            <div className="flex gap-x-4 -mt-2 max-[768px]:flex-wrap max-[768px]:justify-center max-[768px]:gap-y-2">
                                 {tools.split(",").map((tool) => getIconElement(tool.trim()))}
                             </div>
                         </div>

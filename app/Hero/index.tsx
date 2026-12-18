@@ -11,10 +11,12 @@ const Hero = () => {
     return (
         <div id="main" className="bg-teal-950">
             <Navbar />
-            <div className="min-h-screen grid grid-rows-2 justify-center">
-                <div className="grid grid-cols-2 gap-10 flex-grow">
+            <div className="min-h-screen grid grid-rows-2 justify-center
+                max-[768px]:min-h-svh max-[768px]:grid-cols-1 max-[768px]:grid-rows-[auto_auto]
+                max-[768px]:content-evenly max-[768px]:p-4 max-[768px]:pt-14">
+                <div className="grid grid-cols-2 gap-10 flex-grow max-[768px]:grid-cols-1 max-[768px]:gap-6 max-[768px]:text-center">
                     <div className="flex items-center justify-center self-end">
-                        <Image src={"/pusheen-typing.gif"} unoptimized className="max-w-sm rounded-lg shadow-2xl ml-auto mr-auto" width="498" height="329" alt="A cute cat coding" />
+                        <Image src={"/pusheen-typing.gif"} unoptimized className="max-w-sm rounded-lg shadow-2xl mx-auto max-[768px]:w-full" width="498" height="329" alt="A cute cat coding" />
                     </div>
                     <div className="font-serif flex items-center text-3xl text-gray-300">
                         <TypingEffect words={["Hello, I'm Karen!", "I am interested in: ", "Software Engineering ... ", "and Math "]} />

@@ -26,9 +26,10 @@ export default function About() {
     const school = { src: "/stony-brook-university.jpg", width: 1600, height: 1066, alt: "Stony Brook University" };
     
     return (
-        <section id="about" className="relative min-h-[200vh]">
-            <div ref={bioRef} className="about-bio sticky top-0 z-0 h-screen flex flex-col items-center
-                   justify-center bg-teal-900 space-y-10">
+        <section id="about" className="relative min-h-[200vh] max-[768px]:min-h-[auto]">
+            <div ref={bioRef} className="sticky top-0 z-0 h-screen flex flex-col items-center
+                   justify-center bg-teal-900 space-y-10 max-[768px]:h-auto max-[768px]:min-h-svh
+                   max-[768px]:top-[calc(100svh_-_var(--bio-height,100svh))] max-[768px]:pt-14 max-[768px]:pb-4">
                  <h1 className="font-bold text-gray-300 text-4xl flex justify-center">
                     About
                 </h1>
@@ -57,8 +58,9 @@ export default function About() {
                 </div>
             </div>
 
-            <div className="about-photos relative z-0 h-screen w-full grid grid-rows-2 bg-teal-900">
-                <div className="about-collage grid grid-cols-4 h-full gap-0">
+            <div className="relative z-0 h-screen w-full grid grid-rows-2 bg-teal-900
+                            max-[768px]:h-auto max-[768px]:grid-rows-[auto_50svh]">
+                <div className="grid grid-cols-4 h-full gap-0 max-[768px]:grid-cols-2 max-[768px]:h-auto">
                     {pictures_of_me.map(({ src, alt, width, height }) => (
                         <Image
                         key={src}
@@ -67,7 +69,7 @@ export default function About() {
                         width={width}
                         height={height}
                         sizes="(max-width: 768px) 50vw, 25vw"
-                        className="object-cover"
+                        className="object-cover max-[768px]:w-full max-[768px]:h-auto max-[768px]:aspect-square"
                         />
                     ))}
                 </div>
