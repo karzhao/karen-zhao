@@ -22,7 +22,7 @@ const Education = () => {
         <p className="text-gray-300 text-sm">2023-Present</p>
       </div>
 
-      <ul className="flex justify-center mb-3" role="tablist">
+      <ul className="flex max-md:flex-wrap justify-center mb-3" role="tablist">
         {semesters.map((semester) => (
           <li key={semester.name} role="presentation">
             <button
@@ -39,8 +39,8 @@ const Education = () => {
           </li>
         ))}
       </ul>
-      <div className="flex justify-center">
-        <table className="w-fit table-auto">
+      <div className="flex justify-center max-md:overflow-x-auto max-md:justify-start">
+        <table className="w-fit table-auto max-md:mx-auto">
           <thead>
             <tr>
               <th className="text-gray-300 text-left px-4 ">Grade</th>

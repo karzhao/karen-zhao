@@ -31,3 +31,46 @@ body {
   background-color: #ece2e2;
 }
 
+@media (max-width: 768px) {
+  #main img {
+    max-width: 100%;
+  }
+
+  #main h1 {
+    overflow-wrap: anywhere;
+  }
+
+  /* Project tooltips can extend past the page even while hidden. */
+  #projects {
+    overflow-x: clip;
+  }
+
+  #about {
+    min-height: auto;
+    /* Match the fixed navbar's h-10. */
+    --nav-height: theme('spacing.10');
+  }
+
+  .about-bio {
+    height: auto;
+    min-height: 100svh;
+    top: calc(100svh - var(--bio-height, 100svh));
+    padding-block: calc(var(--nav-height) + 1rem) 1rem;
+  }
+
+  .about-photos {
+    height: auto;
+    grid-template-rows: auto 50svh;
+  }
+
+  .about-collage {
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-collage img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+}

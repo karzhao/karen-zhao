@@ -1,8 +1,22 @@
 'use client'
+import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 
 export default function About() {
-    /* image data */
+    const bioRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const bio = bioRef.current;
+        if (!bio) return;
+
+        // Let a tall bio scroll to its last line before it sticks.
+        const observer = new ResizeObserver(([entry]) => {
+            bio.style.setProperty('--bio-height', `${entry.borderBoxSize[0].blockSize}px`);
+        });
+        observer.observe(bio, { box: 'border-box' });
+        return () => observer.disconnect();
+    }, []);
+
     const pictures_of_me = [
        { src: "/karen-icecream-shop.jpg", width: 1076, height: 1434, alt: "picture of me at a local ice cream shop" },
        { src: "/karen.jpeg", width: 914, height: 1200, alt: "picture of me on a cruise" },
@@ -12,14 +26,8 @@ export default function About() {
     const school = { src: "/stony-brook-university.jpg", width: 1600, height: 1066, alt: "Stony Brook University" };
     
     return (
-        /* 200vh wrapper = 100vh pinned + 100vh scroll up half (me) half (school) block */
-        <section
-            id="about"
-            className="relative min-h-[200vh] scroll-mt-15"
-            >
-
-                {/* 1. pinned bio section: 100vh */}
-            <div className="sticky top-0 z-0 h-screen flex flex-col items-center
+        <section id="about" className="relative min-h-[200vh]">
+            <div ref={bioRef} className="about-bio sticky top-0 z-0 h-screen flex flex-col items-center
                    justify-center bg-teal-900 space-y-10">
                  <h1 className="font-bold text-gray-300 text-4xl flex justify-center">
                     About
@@ -49,15 +57,8 @@ export default function About() {
                 </div>
             </div>
 
-                {/* 2. scroll up screen 100vh */}
-
-            <div className="relative z-0 h-screen w-full grid grid-rows-2 bg-teal-900">
-
-                {/* top half – four photos */}
-                <div
-                    /* one row on desktop, wraps into 2×2 below md */
-                    className="grid grid-cols-4 md:grid-cols-4 sm:grid-cols-2 h-full gap-0"
-                >
+            <div className="about-photos relative z-0 h-screen w-full grid grid-rows-2 bg-teal-900">
+                <div className="about-collage grid grid-cols-4 h-full gap-0">
                     {pictures_of_me.map(({ src, alt, width, height }) => (
                         <Image
                         key={src}
@@ -65,13 +66,12 @@ export default function About() {
                         alt={alt}
                         width={width}
                         height={height}
-                        sizes="25vw" /* each image takes 25% of the width */
-                        className=" object-cover"
+                        sizes="(max-width: 768px) 50vw, 25vw"
+                        className="object-cover"
                         />
                     ))}
                 </div>
 
-                {/* bottom half school */}
                 <div className="relative h-full">
                 <Image
                     src={school.src}
