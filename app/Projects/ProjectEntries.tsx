@@ -33,10 +33,10 @@ export const PROJECTS = [
         title: "Relay Rhythm",
         date: "October 2026",
         description:
-            "1st Overall at SBUHacks 2026 and won $1000 and a PC\nWe built a hardware focused project. The guitar amp sends audio signals to a computer, the computer processes the audio to detect the beat and triggers a solenoid to physically play the drum in rhythm. ",
+            "1st Overall at SBUHacks 2026 (PC and $1000 prize)\nA hardware focused project: the guitar amp sends audio signals to a computer, the computer processes the audio to detect the beat and triggers a solenoid to physically play the drum in rhythm. ",
         repo: "https://github.com/kevdarby/sbuhacks2026",
         link: "https://devpost.com/software/relay-rhythm",
-        tools: "C#, Unity Game Engine",
+        tools: "Python",
     },
     {
         thumbnail: ["/thumbnails/Hack-n-Snacks-1.png",
@@ -132,7 +132,7 @@ const ProjectEntries = ({
                 </div>
 
                 {/*Right Side: CONTENT */}
-                <div className="flex flex-col justify-between p-3 mr-5 h-full max-[768px]:p-4 max-[768px]:pt-0 max-[768px]:mr-0 max-[768px]:h-auto max-[768px]:text-center">
+                <div className="flex flex-col justify-between p-3 ml-2 mr-4 h-full max-[768px]:p-4 max-[768px]:pt-0 max-[768px]:mr-0 max-[768px]:h-auto max-[768px]:text-center">
                     {/* Title*/}{/* Date and Git*/}
                     <div className="flex flex-col items-center justify-center mb-4 max-[768px]:mb-0">
                         <h2 className="text-xl font-bold text-gray-300 mb-1">{title}</h2>
