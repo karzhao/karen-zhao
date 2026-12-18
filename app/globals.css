@@ -45,6 +45,50 @@ body {
     overflow-x: clip;
   }
 
+  .project-list {
+    padding-inline: 1rem;
+  }
+
+  .project-card {
+    height: auto;
+    margin-bottom: 1rem;
+  }
+
+  .project-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-layout,
+  .project-info,
+  .project-preview,
+  .project-preview .swiper,
+  .project-preview .swiper-wrapper,
+  .project-preview .swiper-slide {
+    height: auto;
+  }
+
+  .project-preview img {
+    position: static;
+    height: auto;
+    max-height: 50svh;
+  }
+
+  .project-info {
+    margin-right: 0;
+    padding: 0 1rem 1rem;
+    text-align: center;
+  }
+
+  .project-info > div {
+    margin-bottom: 0;
+  }
+
+  .project-icons {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.5rem;
+  }
+
   #about {
     min-height: auto;
     /* Match the fixed navbar's h-10. */
