@@ -25,6 +25,20 @@ export interface ProjectElement {
 
 export const PROJECTS = [
     {
+        thumbnail: ["/thumbnails/sbuhacks-2026-18.jpg",
+            "/thumbnails/sbuhacks-setup.png",
+            "/thumbnails/sbuhacks-2026-100.jpg"],
+        imgWidth: 1916,
+        imgHeight: 1196,
+        title: "Relay Rhythm",
+        date: "October 2026",
+        description:
+            "1st Overall at SBUHacks 2026 and won $1000 and a PC\nWe built a hardware focused project. The guitar amp sends audio signals to a computer, the computer processes the audio to detect the beat and triggers a solenoid to physically play the drum in rhythm. ",
+        repo: "https://github.com/kevdarby/sbuhacks2026",
+        link: "https://devpost.com/software/relay-rhythm",
+        tools: "C#, Unity Game Engine",
+    },
+    {
         thumbnail: ["/thumbnails/Hack-n-Snacks-1.png",
             "/thumbnails/Hack-n-Snacks-2.png",
             "/thumbnails/Hack-n-Snacks-3.png",
@@ -42,7 +56,7 @@ export const PROJECTS = [
     },
     {
         thumbnail: ["/thumbnails/portfolio.png"],
-        imgWidth: 3000,
+        imgWidth: 3100,
         imgHeight: 1938,
         title: "Portfolio Website",
         date: "November 2024",
@@ -54,6 +68,8 @@ export const PROJECTS = [
     },
     {
         thumbnail: ["/thumbnails/playlist-app.jpg"],
+        imgWidth: 1080,
+        imgHeight: 1806,
         title: "Android Playlist App",
         date: "November 2024",
         description:
@@ -64,12 +80,14 @@ export const PROJECTS = [
     },
     {
         thumbnail: ["/thumbnails/elephant.jpg"],
+        imgWidth: 2372,
+        imgHeight: 2957,
         title: "Robotic Drawing Elephant",
         date: "December 2023",
         description:
             "2nd Best Toy Robot - team of 4\nAn autonomous toy elephant as a creative companion for children. The toy draws different drawings (based on detected colors) using a 5-bar-linkage mechanism controlled by an inverse kinematics algorithm. Activates ear-flapping mechanism after completing a drawing.",
         repo: "#",
-        link: "#",
+        link: "https://youtu.be/0WQdedVliMQ?si=aMX37DOdIzCsKPzG",
         tools: "Arduino",
     },
 ];
@@ -87,10 +105,10 @@ const ProjectEntries = ({
     tools,
 }: ProjectElement) => {
     return (
-        <div className="w-full max-w-4xl h-96 mb-8 bg-emerald-700/30 rounded-lg border border-gray-300">
-            <div className="grid grid-cols-2 h-full">
+        <div className="project-card w-full max-w-4xl h-96 mb-8 bg-emerald-700/30 rounded-lg border border-gray-300">
+            <div className="project-layout grid grid-cols-2 h-full">
                 {/* Left Side: IMAGE carousel :)*/}
-                <div className="relative w-full h-full">
+                <div className="project-preview relative w-full h-full">
                     <Swiper
                         modules={[Navigation, Pagination]}
                         navigation // enables arrows
@@ -106,7 +124,6 @@ const ProjectEntries = ({
                                     alt={title}
                                     width={imgWidth || 600}
                                     height={imgHeight || 400}
-                                    objectFit="contain"
                                     className="absolute inset-0 w-full h-full object-contain p-4"
                                 />
                             </SwiperSlide>
@@ -115,7 +132,7 @@ const ProjectEntries = ({
                 </div>
 
                 {/*Right Side: CONTENT */}
-                <div className="p-3 flex flex-col mr-5 justify-between mr-5 h-full">
+                <div className="project-info p-3 flex flex-col mr-5 justify-between h-full">
                     {/* Title*/}{/* Date and Git*/}
                     <div className="flex flex-col items-center justify-center mb-4">
                         <h2 className="text-xl font-bold text-gray-300 mb-1">{title}</h2>
@@ -158,7 +175,7 @@ const ProjectEntries = ({
                             </div>
 
                             {/* Icon row */}
-                            <div className="flex gap-x-4 -mt-2">
+                            <div className="project-icons flex gap-x-4 -mt-2">
                                 {tools.split(",").map((tool) => getIconElement(tool.trim()))}
                             </div>
                         </div>
